@@ -122,6 +122,9 @@
 
         const HANDLER_URL = '<%= ResolveUrl("~/ChatbotHandler.ashx") %>';
 
+        // Konuşma geçmişi — son 5 tur (10 mesaj) saklanır
+        let chatHistory = [];
+
         function toggleChatbot() {
             chatbotPanel.classList.toggle('open');
         }
@@ -183,7 +186,15 @@
 
             const loadMsg = appendChatbotMessage('⏳ Sorgulanıyor...', 'bot');
 
-            fetch(HANDLER_URL + '?q=' + encodeURIComponent(query))
+            // Kullanıcı mesajını geçmişe ekle
+            chatHistory.push({ role: 'user', text: query });
+            if (chatHistory.length > 10) chatHistory.splice(0, 2);
+
+            fetch(HANDLER_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ history: chatHistory })
+            })
                 .then(function (r) { return r.json(); })
                 .then(function (data) {
                     loadMsg.remove();
@@ -191,10 +202,14 @@
                     if (data.rows && data.rows.length > 0) {
                         appendChatbotTable(data.rows);
                     }
+                    // Model yanıtını geçmişe ekle (SQL bağlamı için SQL'i sakla)
+                    var modelText = data.sql ? data.sql : (data.reply || '');
+                    chatHistory.push({ role: 'model', text: modelText });
                 })
                 .catch(function () {
                     loadMsg.remove();
                     appendChatbotMessage('Sunucuya bağlanılamadı. Lütfen tekrar deneyin.', 'bot');
+                    chatHistory.pop(); // başarısız isteği geri al
                 })
                 .finally(function () {
                     chatbotSend.disabled = false;

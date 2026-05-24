@@ -153,7 +153,7 @@ namespace WEB_Proje
                         {
                             using (var cmd = new SqlCommand(@"
                                 INSERT INTO StokHareketleri (UrunID, HareketTipi, Miktar, Tarih, Aciklama)
-                                VALUES (@UrunID, 'Giris', @Miktar, @Tarih, 'İlk stok girişi')",
+                                VALUES (@UrunID, 'Giris', @Miktar, @Tarih, N'İlk stok girişi')",
                                 conn, tran))
                             {
                                 cmd.Parameters.AddWithValue("@UrunID", newID);
@@ -1124,7 +1124,7 @@ namespace WEB_Proje
 
                                 // 3) StokHareketleri — Cikis
                                 using (var cmd = new SqlCommand(
-                                    "INSERT INTO StokHareketleri(UrunID,HareketTipi,Miktar,Tarih,Aciklama) VALUES(@UID,'Cikis',@M,@T,'Excel satış aktarımı')",
+                                    "INSERT INTO StokHareketleri(UrunID,HareketTipi,Miktar,Tarih,Aciklama) VALUES(@UID,'Cikis',@M,@T,N'Excel satış aktarımı')",
                                     conn, tran))
                                 {
                                     cmd.Parameters.AddWithValue("@UID", urunId);

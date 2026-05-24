@@ -53,9 +53,10 @@ namespace WEB_Proje
 "8. Ürün sorgularında her zaman u.Aktif = 1 filtresi ekle.\n" +
 "9. Tarih formatı: CONVERT(nvarchar, col, 104) + ' ' + CONVERT(nvarchar(5), col, 108)\n" +
 "10. Türkçe kolon alias kullan (örnek: AS [Ürün Adı], AS Stok, AS Kategori).\n" +
-"11. Kullanıcı kim olduğunu sorarsa (sen nesin, kimsin, adın ne vb.):\n" +
+"11. Türkçe karakter içeren tüm string literal'ların önüne N koy (örnek: N'İç Giyim', N'Üst Giyim').\n" +
+"12. Kullanıcı kim olduğunu sorarsa (sen nesin, kimsin, adın ne vb.):\n" +
 "    KIMLIK: Ben mağazanın Stok Asistanıyım. Sadece mağaza içi stok konularında yardımcı olabilirim.\n" +
-"12. Mağaza stoğuyla ilgisi olmayan sorular için (hava durumu, genel bilgi, selamlama vb.):\n" +
+"13. Mağaza stoğuyla ilgisi olmayan sorular için (hava durumu, genel bilgi, selamlama vb.):\n" +
 "    HATA: Ben mağazanın Stok Asistanıyım, sadece mağaza içi stok konularında cevap verebilirim.";
 
         // ── HTTP Handler girişi ───────────────────────────────────────────────────
@@ -65,7 +66,29 @@ namespace WEB_Proje
             context.Response.ContentType = "application/json; charset=utf-8";
             context.Response.Cache.SetNoStore();
 
-            string q = (context.Request.QueryString["q"] ?? "").Trim();
+            // POST body'den history oku; fallback olarak query string kullan
+            string q = "";
+            JArray history = null;
+
+            if (context.Request.HttpMethod == "POST" && context.Request.ContentLength > 0)
+            {
+                try
+                {
+                    string body = new System.IO.StreamReader(context.Request.InputStream, Encoding.UTF8).ReadToEnd();
+                    var bodyJson = JObject.Parse(body);
+                    history = bodyJson["history"] as JArray;
+                    if (history != null && history.Count > 0)
+                    {
+                        var last = history.Last;
+                        if (last["role"]?.ToString() == "user")
+                            q = last["text"]?.ToString()?.Trim() ?? "";
+                    }
+                }
+                catch { /* parse hatası — query string'e düş */ }
+            }
+
+            if (string.IsNullOrEmpty(q))
+                q = (context.Request.QueryString["q"] ?? "").Trim();
 
             if (string.IsNullOrEmpty(q))
             {
@@ -81,7 +104,7 @@ namespace WEB_Proje
 
             try
             {
-                string sql = CallGemini(q);
+                string sql = CallGemini(q, history);
 
                 if (sql.StartsWith("KIMLIK:", StringComparison.OrdinalIgnoreCase))
                 {
@@ -118,11 +141,32 @@ namespace WEB_Proje
 
         // ── Gemini API çağrısı ───────────────────────────────────────────────────
 
-        private string CallGemini(string userQuestion)
+        private string CallGemini(string userQuestion, JArray history = null)
         {
             string url = string.Format(
                 "https://generativelanguage.googleapis.com/v1beta/models/{0}:generateContent?key={1}",
                 GeminiModel, GeminiApiKey);
+
+            // Çok-turlu konuşma geçmişini Gemini contents formatına çevir
+            object[] contents;
+            if (history != null && history.Count > 0)
+            {
+                var list = new List<object>();
+                foreach (var turn in history)
+                {
+                    string role = turn["role"]?.ToString() ?? "user";
+                    string text = turn["text"]?.ToString() ?? "";
+                    list.Add(new { role = role, parts = new[] { new { text = text } } });
+                }
+                contents = list.ToArray();
+            }
+            else
+            {
+                contents = new object[]
+                {
+                    new { role = "user", parts = new[] { new { text = userQuestion } } }
+                };
+            }
 
             var requestBody = new
             {
@@ -130,14 +174,7 @@ namespace WEB_Proje
                 {
                     parts = new[] { new { text = SYSTEM_PROMPT } }
                 },
-                contents = new[]
-                {
-                    new
-                    {
-                        role = "user",
-                        parts = new[] { new { text = userQuestion } }
-                    }
-                },
+                contents = contents,
                 generationConfig = new
                 {
                     temperature = 0.1,
