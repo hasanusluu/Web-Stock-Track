@@ -1,0 +1,263 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="WEB_Proje.SiteMaster" %>
+
+<!DOCTYPE html>
+
+<html lang="tr">
+<head runat="server">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - Mağaza Stok Takip</title>
+
+    <%-- Dark mode: temayı sayfa yüklenirken uygula (flash olmaması için) --%>
+    <script>
+        (function () {
+            var t = localStorage.getItem('theme');
+            if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        })();
+    <\/script>
+
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/bundles/modernizr") %>
+    </asp:PlaceHolder>
+
+    <webopt:bundlereference runat="server" path="~/Content/css" />
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+
+</head>
+<body>
+    <form runat="server">
+        <asp:ScriptManager runat="server">
+            <Scripts>
+                <%--To learn more about bundling scripts in ScriptManager see https://go.microsoft.com/fwlink/?LinkID=301884 --%>
+                <%--Framework Scripts--%>
+                <asp:ScriptReference Name="MsAjaxBundle" />
+                <asp:ScriptReference Name="jquery" />
+                <asp:ScriptReference Name="WebForms.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebForms.js" />
+                <asp:ScriptReference Name="WebUIValidation.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebUIValidation.js" />
+                <asp:ScriptReference Name="MenuStandards.js" Assembly="System.Web" Path="~/Scripts/WebForms/MenuStandards.js" />
+                <asp:ScriptReference Name="GridView.js" Assembly="System.Web" Path="~/Scripts/WebForms/GridView.js" />
+                <asp:ScriptReference Name="DetailsView.js" Assembly="System.Web" Path="~/Scripts/WebForms/DetailsView.js" />
+                <asp:ScriptReference Name="TreeView.js" Assembly="System.Web" Path="~/Scripts/WebForms/TreeView.js" />
+                <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
+                <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
+                <asp:ScriptReference Name="WebFormsBundle" />
+                <%--Site Scripts--%>
+            </Scripts>
+        </asp:ScriptManager>
+
+        <nav class="navbar navbar-expand-md navbar-dark">
+            <div class="container">
+                <a class="navbar-brand" runat="server" href="~/">
+                    <span class="brand-icon">📦</span> StokTakip
+                </a>
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                    aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse d-md-flex align-items-center justify-content-between">
+                    <ul class="navbar-nav me-auto mb-2 mb-md-0">
+                        <li class="nav-item" id="navHome" runat="server"><a class="nav-link" runat="server" href="~/">Anasayfa</a></li>
+                        <li class="nav-item" id="navDashboard" runat="server"><a class="nav-link" runat="server" href="~/Default.aspx">Stok Paneli</a></li>
+                        <li class="nav-item" id="navProducts" runat="server"><a class="nav-link" runat="server" href="~/About">Ürünler</a></li>
+                        <li class="nav-item" id="navStockOps" runat="server"><a class="nav-link" runat="server" href="~/StokIslemleri">Stok İşlemleri</a></li>
+                        <li class="nav-item" id="navMoves" runat="server"><a class="nav-link" runat="server" href="~/Contact">Hareketler</a></li>
+                        <li class="nav-item" id="navReports" runat="server"><a class="nav-link" runat="server" href="~/Reports">Raporlar</a></li>
+                    </ul>
+                    
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="text-light" style="font-size: 0.85rem; opacity: 0.9;">
+                            <asp:Label ID="lblUserInfo" runat="server" Text=""></asp:Label>
+                        </span>
+                        <a href="Logout.ashx" class="btn btn-sm btn-outline-danger" title="Çıkış Yap">Çıkış ✕</a>
+                        <button id="darkToggle" title="Tema değiştir" aria-label="Dark mode">🌙</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <div class="container body-content">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+            <hr />
+            <footer>
+                <p>&copy; <%: DateTime.Now.Year %> StokTakip &mdash; Mağaza Stok Yönetim Sistemi</p>
+            </footer>
+        </div>
+    </form>
+
+    <div id="chatbotPanel" class="chatbot-panel">
+        <button id="chatbotToggle" type="button" class="chatbot-toggle" title="StokAsistan - AI Yardımcı">
+            <span class="cb-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                    <path d="M13 8l-2 3h3l-2 3" stroke-width="1.8" stroke-linejoin="round"/>
+                </svg>
+            </span>
+            <span class="cb-label">StokAsistan</span>
+        </button>
+        <div class="chatbot-window card shadow">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>Mağaza Destek Botu</span>
+                <button id="chatbotClose" type="button" class="btn-close" aria-label="Kapat"></button>
+            </div>
+            <div class="chatbot-body" id="chatbotMessages">
+                <div class="chatbot-message bot">
+                    Merhaba! Ben <strong>StokAsistan</strong>'ım 🛍️<br>
+                    Mağaza stok veritabanı hakkında Türkçe sorabilirsiniz.
+                </div>
+            </div>
+            <div class="card-footer p-3">
+                <div class="input-group">
+                    <input id="chatbotInput" type="text" class="form-control" placeholder="Örn. Ürün No 12345 veya stok sorgusu" />
+                    <button id="chatbotSend" type="button" class="btn btn-success">Gönder</button>
+                </div>
+                <div class="mt-2 text-muted small">Yazdığınız sorgu arka planda hazırlanıp sisteme gönderilecektir.</div>
+            </div>
+        </div>
+    </div>
+
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/Scripts/bootstrap.js") %>
+    </asp:PlaceHolder>
+    <script>
+        const chatbotPanel    = document.getElementById('chatbotPanel');
+        const chatbotToggle   = document.getElementById('chatbotToggle');
+        const chatbotClose    = document.getElementById('chatbotClose');
+        const chatbotSend     = document.getElementById('chatbotSend');
+        const chatbotInput    = document.getElementById('chatbotInput');
+        const chatbotMessages = document.getElementById('chatbotMessages');
+
+        const HANDLER_URL = '<%= ResolveUrl("~/ChatbotHandler.ashx") %>';
+
+        // Konuşma geçmişi — son 5 tur (10 mesaj) saklanır
+        let chatHistory = [];
+
+        function toggleChatbot() {
+            chatbotPanel.classList.toggle('open');
+        }
+
+        function appendChatbotMessage(text, sender) {
+            const div = document.createElement('div');
+            div.className = 'chatbot-message ' + sender;
+            div.style.whiteSpace = 'pre-line';
+            div.textContent = text;
+            chatbotMessages.appendChild(div);
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+            return div;
+        }
+
+        function appendChatbotTable(rows) {
+            if (!rows || rows.length === 0) return;
+            const cols = Object.keys(rows[0]);
+            const wrap = document.createElement('div');
+            wrap.className = 'chatbot-message bot p-0 overflow-hidden';
+            const tableWrap = document.createElement('div');
+            tableWrap.className = 'chatbot-table-wrap';
+            const table = document.createElement('table');
+            const thead = document.createElement('thead');
+            const hRow = document.createElement('tr');
+            cols.forEach(function (c) {
+                const th = document.createElement('th');
+                th.textContent = c;
+                hRow.appendChild(th);
+            });
+            thead.appendChild(hRow);
+            table.appendChild(thead);
+            const tbody = document.createElement('tbody');
+            rows.forEach(function (row) {
+                const tr = document.createElement('tr');
+                cols.forEach(function (c) {
+                    const td = document.createElement('td');
+                    const v = row[c];
+                    td.textContent = (v === null || v === undefined) ? '-' : String(v);
+                    tr.appendChild(td);
+                });
+                tbody.appendChild(tr);
+            });
+            table.appendChild(tbody);
+            tableWrap.appendChild(table);
+            wrap.appendChild(tableWrap);
+            chatbotMessages.appendChild(wrap);
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+
+        chatbotToggle.addEventListener('click', toggleChatbot);
+        chatbotClose.addEventListener('click', toggleChatbot);
+
+        chatbotSend.addEventListener('click', function () {
+            const query = chatbotInput.value.trim();
+            if (!query) return;
+            appendChatbotMessage(query, 'user');
+            chatbotInput.value = '';
+            chatbotSend.disabled = true;
+
+            const loadMsg = appendChatbotMessage('⏳ Sorgulanıyor...', 'bot');
+
+            // Kullanıcı mesajını geçmişe ekle
+            chatHistory.push({ role: 'user', text: query });
+            if (chatHistory.length > 10) chatHistory.splice(0, 2);
+
+            fetch(HANDLER_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ history: chatHistory })
+            })
+                .then(function (r) { return r.json(); })
+                .then(function (data) {
+                    loadMsg.remove();
+                    appendChatbotMessage(data.reply || '', 'bot');
+                    if (data.rows && data.rows.length > 0) {
+                        appendChatbotTable(data.rows);
+                    }
+                    // Model yanıtını geçmişe ekle (SQL bağlamı için SQL'i sakla)
+                    var modelText = data.sql ? data.sql : (data.reply || '');
+                    chatHistory.push({ role: 'model', text: modelText });
+                })
+                .catch(function () {
+                    loadMsg.remove();
+                    appendChatbotMessage('Sunucuya bağlanılamadı. Lütfen tekrar deneyin.', 'bot');
+                    chatHistory.pop(); // başarısız isteği geri al
+                })
+                .finally(function () {
+                    chatbotSend.disabled = false;
+                });
+        });
+
+        chatbotInput.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                chatbotSend.click();
+            }
+        });
+    </script>
+
+    <script>
+        /* ── Dark Mode Toggle ── */
+        (function () {
+            var btn = document.getElementById('darkToggle');
+            if (!btn) return;
+
+            function applyTheme(dark) {
+                if (dark) {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    btn.textContent = '☀️';
+                    btn.title = 'Açık temaya geç';
+                } else {
+                    document.documentElement.removeAttribute('data-theme');
+                    btn.textContent = '🌙';
+                    btn.title = 'Koyu temaya geç';
+                }
+            }
+
+            // Sayfa yüklenince mevcut temayı butona yansıt
+            applyTheme(localStorage.getItem('theme') === 'dark');
+
+            btn.addEventListener('click', function () {
+                var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+                localStorage.setItem('theme', isDark ? 'light' : 'dark');
+                applyTheme(!isDark);
+            });
+        })();
+    </script>
+</body>
+</html>

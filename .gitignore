@@ -1,0 +1,29 @@
+# Build outputs
+bin/
+obj/
+
+# NuGet packages (restore edilebilir)
+packages/
+
+# Visual Studio user-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+
+# LocalDB / App_Data veritabanı dosyaları
+*.mdf
+*.ldf
+App_Data/*.mdf
+App_Data/*.ldf
+
+# Hassas yapılandırma (API key, connection string)
+Web.config
+
+# Publish output
+publish/
+PublishProfiles/
+
+# Roslyn compiler output
+bin/roslyn/
