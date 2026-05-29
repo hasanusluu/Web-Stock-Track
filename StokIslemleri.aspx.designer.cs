@@ -10,6 +10,15 @@ namespace WEB_Proje
     {
         protected global::System.Web.UI.WebControls.HiddenField hfActiveTab;
 
+        // Sekmeler (Tabs)
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl liTabEkle;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl liTabGuncelle;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl liTabGiris;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl liTabCikis;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl liTabUrunler;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl liTabSatislar;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl liTabExcel;
+
         // Ekle formu
         protected global::System.Web.UI.WebControls.Label lblEkleSonuc;
         protected global::System.Web.UI.WebControls.TextBox txtAd;

@@ -12,43 +12,45 @@
             </div>
         </div>
 
-        <ul class="nav nav-tabs mb-4" role="tablist">
-            <li class="nav-item">
+        <div class="nav-tabs-mobile-scroll">
+        <ul class="nav nav-tabs mb-4 flex-nowrap" role="tablist">
+            <li class="nav-item" id="liTabEkle" runat="server">
                 <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabEkle" type="button" role="tab">
                     Yeni Ürün Ekle
                 </button>
             </li>
-            <li class="nav-item">
+            <li class="nav-item" id="liTabGuncelle" runat="server">
                 <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabGuncelle" type="button" role="tab">
                     Ürün Güncelle / Sil
                 </button>
             </li>
-            <li class="nav-item">
+            <li class="nav-item" id="liTabGiris" runat="server">
                 <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabGiris" type="button" role="tab">
                     Stok Girişi
                 </button>
             </li>
-            <li class="nav-item">
+            <li class="nav-item" id="liTabCikis" runat="server">
                 <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabCikis" type="button" role="tab">
                     Stok Çıkışı / Satış
                 </button>
             </li>
-            <li class="nav-item">
+            <li class="nav-item" id="liTabUrunler" runat="server">
                 <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabUrunler" type="button" role="tab">
                     Ürün Listesi
                 </button>
             </li>
-            <li class="nav-item">
+            <li class="nav-item" id="liTabSatislar" runat="server">
                 <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabSatislar" type="button" role="tab">
                     Satışlar
                 </button>
             </li>
-            <li class="nav-item">
+            <li class="nav-item" id="liTabExcel" runat="server">
                 <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabExcel" type="button" role="tab">
                     📅 Excel İçe Aktar
                 </button>
             </li>
         </ul>
+        </div><%-- /nav-tabs-mobile-scroll --%>
 
         <div class="tab-content">
 
@@ -318,6 +320,7 @@
                             </div>
                         </div>
                         <asp:Label ID="lblSatisImportSonuc" runat="server" CssClass="mb-3 d-block"></asp:Label>
+                        <div class="table-responsive">
                         <asp:GridView ID="gvSatisImportHatalar" runat="server"
                             CssClass="table table-sm table-warning align-middle mb-0"
                             AutoGenerateColumns="False"
@@ -328,8 +331,9 @@
                                 <asp:BoundField DataField="Mesaj" HeaderText="Uyarı / Hata" />
                             </Columns>
                         </asp:GridView>
-                    </div>
-                </div>
+                        </div><%-- /table-responsive --%>
+                    </div><%-- /card-body --%>
+                </div><%-- /card --%>
 
                 <%-- Satış Listesi --%>
                 <div class="card">

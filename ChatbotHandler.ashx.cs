@@ -12,7 +12,7 @@ using Newtonsoft.Json.Linq;
 
 namespace WEB_Proje
 {
-    public class ChatbotHandler : IHttpHandler
+    public class ChatbotHandler : IHttpHandler, System.Web.SessionState.IRequiresSessionState
     {
         private string ConnStr =>
             ConfigurationManager.ConnectionStrings["StokTakipDb"].ConnectionString;
@@ -65,6 +65,12 @@ namespace WEB_Proje
         {
             context.Response.ContentType = "application/json; charset=utf-8";
             context.Response.Cache.SetNoStore();
+
+            if (context.Session["KullaniciID"] == null)
+            {
+                Write(context, Reply("Hata: Oturum bulunamadı. Lütfen giriş yapın."));
+                return;
+            }
 
             // POST body'den history oku; fallback olarak query string kullan
             string q = "";

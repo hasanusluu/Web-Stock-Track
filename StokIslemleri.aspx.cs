@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
@@ -17,6 +17,20 @@ namespace WEB_Proje
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (Session["KullaniciID"] == null)
+            {
+                Response.Redirect("Login.aspx", false);
+                return;
+            }
+
+            string rol = Session["Rol"]?.ToString() ?? "";
+
+            if (rol == "Izleyici")
+            {
+                Response.Redirect("Default.aspx", false);
+                return;
+            }
+
             if (!IsPostBack)
             {
                 YukleKategoriler(ddlKategoriEkle);
@@ -25,6 +39,22 @@ namespace WEB_Proje
                 YukleUrunDropdown(ddlCikisUrun);
                 YukleUrunListesi();
                 YukleSatislar();
+
+                // Rol bazlı sekmeleri gizleme
+                if (rol == "Stokcu")
+                {
+                    liTabCikis.Visible = false;
+                    liTabSatislar.Visible = false;
+                    hfActiveTab.Value = "#tabEkle";
+                }
+                else if (rol == "Satisci")
+                {
+                    liTabEkle.Visible = false;
+                    liTabGuncelle.Visible = false;
+                    liTabGiris.Visible = false;
+                    liTabExcel.Visible = false;
+                    hfActiveTab.Value = "#tabCikis";
+                }
             }
         }
 

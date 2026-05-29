@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data.SqlClient;
@@ -19,6 +19,20 @@ namespace WEB_Proje
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (Session["KullaniciID"] == null)
+            {
+                Response.Redirect("Login.aspx", false);
+                return;
+            }
+
+            string rol = Session["Rol"]?.ToString() ?? "";
+
+            if (rol == "Stokcu" || rol == "Izleyici")
+            {
+                Response.Redirect("Default.aspx", false);
+                return;
+            }
+
             if (!IsPostBack)
             {
                 KategoriStokJson = BuildKategoriStok();

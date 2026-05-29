@@ -1,10 +1,53 @@
-﻿<%@ Page Title="Home Page" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="WEB_Proje._Default" %>
+<%@ Page Title="Home Page" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="WEB_Proje._Default" %>
 
 <asp:Content ID="BodyContent" ContentPlaceHolderID="MainContent" runat="server">
-<div class="row gx-4">
+
+<%-- ══════════════════ REKLAM TOGGLE ══════════════════ --%>
+<div class="ad-toggle-bar d-none d-lg-flex">
+    <button id="adToggleBtn" class="ad-toggle-btn" onclick="toggleAds()">
+        Reklamları Gizle ✕
+    </button>
+</div>
+
+<div class="row gx-3" id="mainLayout">
+
+    <%-- ══════════════════ SOL REKLAM SIDEBAR ══════════════════ --%>
+    <div class="col-lg-2 d-none d-lg-block ad-col" id="adSidebarLeft">
+        <div class="ad-sidebar-inner">
+
+            <%-- ZARA --%>
+            <a href="https://www.zara.com/tr/" target="_blank" rel="noopener" class="ad-banner-link">
+                <div class="ad-banner ad-zara">
+                    <div class="ad-label">REKLAM</div>
+                    <div class="ad-img-wrap">
+                        <img src="reklam resimleri/zara.jpg" alt="ZARA" class="ad-img" />
+                    </div>
+                    <div class="ad-brand">ZARA</div>
+                    <div class="ad-tagline">Yeni Sezon Koleksiyonu</div>
+                    <div class="ad-desc">2026 ilkbahar/yaz trendleri şimdi mağazalarda! Şıklığı uygun fiyata yakalayın.</div>
+                    <span class="ad-btn">Alışverişe Başla →</span>
+                </div>
+            </a>
+
+            <%-- LC WAİKİKİ --%>
+            <a href="https://www.lcwaikiki.com/" target="_blank" rel="noopener" class="ad-banner-link">
+                <div class="ad-banner ad-lcw">
+                    <div class="ad-label">REKLAM</div>
+                    <div class="ad-img-wrap">
+                        <img src="reklam resimleri/lcw.jpg" alt="LC Waikiki" class="ad-img" />
+                    </div>
+                    <div class="ad-brand">LC WAİKİKİ</div>
+                    <div class="ad-tagline">Herkes Bi' Şık!</div>
+                    <div class="ad-desc">Tüm sezon kıyafetlerde %30'a varan indirim fırsatı! Aile boyu şıklık burada.</div>
+                    <span class="ad-btn">Fırsatları Gör →</span>
+                </div>
+            </a>
+
+        </div>
+    </div><%-- /sol sidebar --%>
 
     <%-- ══════════════════ ANA İÇERİK ══════════════════ --%>
-    <div class="col-lg-9">
+    <div class="col-lg-8" id="mainContentCol">
         <main class="dashboard">
 
             <div class="row mb-4">
@@ -87,7 +130,8 @@
                 <div class="col-12">
 
                     <%-- Tab Navigasyon --%>
-                    <ul class="nav nav-tabs" id="defaultTabs" role="tablist">
+                    <div class="nav-tabs-mobile-scroll">
+                    <ul class="nav nav-tabs flex-nowrap" id="defaultTabs" role="tablist">
                         <li class="nav-item" role="presentation">
                             <button class="nav-link <%= hfActiveTab.Value == "#tabSatislarD" ? "" : "active" %>" id="tab-stok-btn" data-bs-toggle="tab"
                                     data-bs-target="#tabStok" type="button" role="tab">
@@ -101,6 +145,7 @@
                             </button>
                         </li>
                     </ul>
+                    </div><%-- /nav-tabs-mobile-scroll --%>
 
                     <div class="tab-content">
 
@@ -190,52 +235,74 @@
             </script>
 
         </main>
-    </div><%-- /col-lg-9 --%>
+    </div><%-- /col-lg-8 --%>
 
-    <%-- ══════════════════ REKLAM SIDEBAR ══════════════════ --%>
-    <div class="col-lg-3 d-none d-lg-block" id="adSidebar">
+    <%-- ══════════════════ SAĞ REKLAM SIDEBAR ══════════════════ --%>
+    <div class="col-lg-2 d-none d-lg-block ad-col" id="adSidebarRight">
         <div class="ad-sidebar-inner">
 
-            <%-- Gizle / Göster butonu --%>
-            <div class="ad-toggle-wrap">
-                <button id="adToggleBtn" class="ad-toggle-btn" onclick="toggleAds()">
-                    Reklamları Gizle ✕
-                </button>
-            </div>
-
-            <%-- ZARA --%>
-            <div class="ad-banner ad-zara">
-                <div class="ad-label">REKLAM</div>
-                <div class="ad-brand">ZARA</div>
-                <div class="ad-tagline">Yeni Sezon Koleksiyonu</div>
-                <div class="ad-desc">2026 ilkbahar / yaz trendleri şimdi mağazada!</div>
-                <a href="https://www.zara.com/tr/" target="_blank" rel="noopener" class="ad-btn">Alışverişe Başla</a>
-            </div>
-
-            <%-- LC WAİKİKİ --%>
-            <div class="ad-banner ad-lcw">
-                <div class="ad-label">REKLAM</div>
-                <div class="ad-brand">LC WAİKİKİ</div>
-                <div class="ad-tagline">Uygun Fiyat, Şık Tasarım</div>
-                <div class="ad-desc">Tüm sezon kıyafetlerde %30'a varan indirim!</div>
-                <a href="https://www.lcwaikiki.com/" target="_blank" rel="noopener" class="ad-btn">Fırsatları Gör</a>
-            </div>
-
             <%-- PULL & BEAR --%>
-            <div class="ad-banner ad-pb">
-                <div class="ad-label">REKLAM</div>
-                <div class="ad-brand">PULL&amp;BEAR</div>
-                <div class="ad-tagline">Urban &amp; Street Style</div>
-                <div class="ad-desc">Genç ruhlar için özgür koleksiyonlar seni bekliyor.</div>
-                <a href="https://www.pullandbear.com/tr/" target="_blank" rel="noopener" class="ad-btn">Keşfet</a>
-            </div>
+            <a href="https://www.pullandbear.com/tr/" target="_blank" rel="noopener" class="ad-banner-link">
+                <div class="ad-banner ad-pb">
+                    <div class="ad-label">REKLAM</div>
+                    <div class="ad-img-wrap">
+                        <img src="reklam resimleri/pulnbear.jpg" alt="Pull&amp;Bear" class="ad-img" />
+                    </div>
+                    <div class="ad-brand">PULL&amp;BEAR</div>
+                    <div class="ad-tagline">Urban &amp; Street Style</div>
+                    <div class="ad-desc">%50'ye varan indirimlerle genç ve özgür koleksiyonlar seni bekliyor!</div>
+                    <span class="ad-btn">Keşfet →</span>
+                </div>
+            </a>
+
+            <%-- DEFACTO --%>
+            <a href="https://www.defacto.com.tr/" target="_blank" rel="noopener" class="ad-banner-link">
+                <div class="ad-banner ad-defacto">
+                    <div class="ad-label">REKLAM</div>
+                    <div class="ad-img-wrap">
+                        <img src="reklam resimleri/defacto.jpg" alt="DeFacto" class="ad-img" />
+                    </div>
+                    <div class="ad-brand">DeFacto</div>
+                    <div class="ad-tagline">Tüm Ürünlerde Fırsat!</div>
+                    <div class="ad-desc">Çocuk ve yetişkin koleksiyonlarında 2. ürüne %50 indirim kampanyası!</div>
+                    <span class="ad-btn">Hemen İncele →</span>
+                </div>
+            </a>
 
         </div>
-    </div><%-- /col-lg-3 --%>
+    </div><%-- /sağ sidebar --%>
 
 </div><%-- /row --%>
 
 <style>
+    /* ── Reklam Toggle Bar ── */
+    .ad-toggle-bar {
+        justify-content: flex-end;
+        margin-bottom: .5rem;
+        padding-right: .25rem;
+    }
+
+    .ad-toggle-btn {
+        font-size: .72rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 20px;
+        padding: .3rem .85rem;
+        cursor: pointer;
+        transition: all .25s ease;
+        letter-spacing: .2px;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .ad-toggle-btn:hover {
+        background: var(--accent);
+        color: #fff;
+        border-color: var(--accent);
+        transform: translateY(-1px);
+    }
+
     /* ── Sidebar sarmalayıcı ── */
     .ad-sidebar-inner {
         position: sticky;
@@ -245,125 +312,160 @@
         gap: 1rem;
     }
 
-    /* ── Gizle butonu ── */
-    .ad-toggle-wrap { text-align: right; }
-
-    .ad-toggle-btn {
-        font-size: .72rem;
-        font-weight: 600;
-        color: var(--text-secondary);
-        background: none;
-        border: 1px solid var(--border-color);
-        border-radius: 20px;
-        padding: .25rem .75rem;
-        cursor: pointer;
-        transition: all .2s ease;
-        letter-spacing: .2px;
-    }
-
-    .ad-toggle-btn:hover {
-        background: var(--bg-card);
-        color: var(--text-primary);
+    /* ── Banner link sarmalayıcı ── */
+    .ad-banner-link {
+        text-decoration: none;
+        color: inherit;
+        display: block;
     }
 
     /* ── Banner ortak ── */
     .ad-banner {
         border-radius: 16px;
-        padding: 1.4rem 1.2rem;
+        padding: 1rem .9rem;
         color: #fff;
         display: flex;
         flex-direction: column;
-        gap: .45rem;
+        gap: .35rem;
         box-shadow: 0 6px 24px rgba(0,0,0,.18);
-        transition: transform .25s ease, box-shadow .25s ease;
+        transition: transform .3s cubic-bezier(.4,0,.2,1), box-shadow .3s ease;
         overflow: hidden;
         position: relative;
     }
 
     .ad-banner:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 10px 32px rgba(0,0,0,.26);
+        transform: translateY(-4px) scale(1.02);
+        box-shadow: 0 12px 36px rgba(0,0,0,.3);
+    }
+
+    /* ── Reklam resmi ── */
+    .ad-img-wrap {
+        width: 100%;
+        border-radius: 10px;
+        overflow: hidden;
+        margin: .25rem 0;
+        box-shadow: 0 2px 12px rgba(0,0,0,.2);
+        position: relative;
+    }
+
+    .ad-img-wrap::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 10px;
+        border: 1.5px solid rgba(255,255,255,.15);
+        pointer-events: none;
+    }
+
+    .ad-img {
+        width: 100%;
+        height: 140px;
+        object-fit: cover;
+        display: block;
+        transition: transform .4s ease;
+    }
+
+    .ad-banner:hover .ad-img {
+        transform: scale(1.08);
     }
 
     .ad-label {
-        font-size: .6rem;
+        font-size: .55rem;
         font-weight: 700;
-        letter-spacing: 1.5px;
-        opacity: .65;
+        letter-spacing: 1.8px;
+        opacity: .6;
         text-transform: uppercase;
     }
 
     .ad-brand {
-        font-size: 1.5rem;
+        font-size: 1.15rem;
         font-weight: 900;
-        letter-spacing: -.5px;
+        letter-spacing: -.3px;
         line-height: 1;
     }
 
     .ad-tagline {
-        font-size: .8rem;
+        font-size: .72rem;
         font-weight: 700;
         opacity: .92;
     }
 
     .ad-desc {
-        font-size: .75rem;
-        opacity: .80;
-        line-height: 1.5;
+        font-size: .68rem;
+        opacity: .78;
+        line-height: 1.45;
     }
 
     .ad-btn {
         display: inline-block;
-        margin-top: .4rem;
-        padding: .4rem .9rem;
+        margin-top: .3rem;
+        padding: .35rem .75rem;
         border-radius: 50px;
-        font-size: .75rem;
+        font-size: .68rem;
         font-weight: 700;
         text-decoration: none;
-        background: rgba(255,255,255,.22);
+        background: rgba(255,255,255,.2);
         color: #fff;
-        border: 1.5px solid rgba(255,255,255,.45);
-        transition: all .2s ease;
+        border: 1.5px solid rgba(255,255,255,.4);
+        transition: all .25s ease;
         width: fit-content;
+        backdrop-filter: blur(4px);
     }
 
-    .ad-btn:hover {
-        background: rgba(255,255,255,.38);
-        color: #fff;
-        border-color: rgba(255,255,255,.8);
+    .ad-banner:hover .ad-btn {
+        background: rgba(255,255,255,.35);
+        border-color: rgba(255,255,255,.75);
     }
 
     /* ── Marka renkleri ── */
-    .ad-zara { background: linear-gradient(145deg, #111111 0%, #2d2d2d 100%); }
-    .ad-lcw  { background: linear-gradient(145deg, #c0392b 0%, #e74c3c 100%); }
-    .ad-pb   { background: linear-gradient(145deg, #1a3a2a 0%, #2d6a4f 100%); }
+    .ad-zara    { background: linear-gradient(155deg, #0a0a0a 0%, #2c2c2c 50%, #1a1a1a 100%); }
+    .ad-lcw     { background: linear-gradient(155deg, #1a6b8a 0%, #2980b9 50%, #1a6b8a 100%); }
+    .ad-pb      { background: linear-gradient(155deg, #c0392b 0%, #e74c3c 50%, #c0392b 100%); }
+    .ad-defacto { background: linear-gradient(155deg, #e67e22 0%, #f39c12 50%, #e67e22 100%); }
 
-    /* ── Gizli durum ── */
-    #adSidebar.ads-hidden .ad-banner { display: none; }
+    /* ── Gizli durum — reklamlar gizlenince orta alan genişler ── */
+    .ads-hidden .ad-col { display: none !important; }
+    .ads-hidden #mainContentCol {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+    }
 
-    #adSidebar.ads-hidden .ad-toggle-btn {
+    .ads-hidden .ad-toggle-btn {
         color: var(--accent);
         border-color: var(--accent);
+        background: transparent;
+    }
+
+    /* ── Responsive ── */
+    @media (min-width: 992px) and (max-width: 1399px) {
+        .ad-img { height: 110px; }
+        .ad-brand { font-size: 1rem; }
+        .ad-desc { font-size: .64rem; }
+    }
+
+    @media (min-width: 1400px) {
+        .ad-img { height: 160px; }
     }
 </style>
 
 <script>
     (function () {
+        var layout = document.getElementById('mainLayout');
         if (localStorage.getItem('adsHidden') === '1') {
-            var s = document.getElementById('adSidebar');
+            if (layout) layout.classList.add('ads-hidden');
             var b = document.getElementById('adToggleBtn');
-            if (s) s.classList.add('ads-hidden');
             if (b) b.textContent = 'Reklamları Göster ☰';
         }
     })();
 
     function toggleAds() {
-        var sidebar = document.getElementById('adSidebar');
+        var layout = document.getElementById('mainLayout');
         var btn = document.getElementById('adToggleBtn');
-        var hidden = sidebar.classList.toggle('ads-hidden');
+        var hidden = layout.classList.toggle('ads-hidden');
         btn.textContent = hidden ? 'Reklamları Göster ☰' : 'Reklamları Gizle ✕';
         localStorage.setItem('adsHidden', hidden ? '1' : '0');
     }
 </script>
 
 </asp:Content>
+
